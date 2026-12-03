@@ -9,7 +9,7 @@ permissions:
 jobs:
   photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,64 +51,112 @@ jobs:
                       if attempt==2: raise
                       time.sleep(2**attempt)
               raise RuntimeError("Request unavailable")
-          def collect(name):
-              if name in catalog and (root/catalog[name]["path"]).exists(): return None
+          
+          extra2=json.loads("{\"Pollo al ajillo con patatas\":[\"garlic chicken with potatoes\"],\"Guiso de pollo con patatas\":[\"chicken and potato stew\"],\"Pollo encebollado con puré\":[\"chicken with onions and mashed potatoes\"],\"Pollo y patatas especiadas\":[\"spiced chicken and potatoes\"],\"Patatas al ajillo\":[\"garlic potatoes\"],\"Calabacín salteado\":[\"sauteed zucchini\",\"sautéed courgettes\"],\"Huevos con tomate\":[\"eggs with tomatoes\",\"shakshuka\"],\"Merluza al ajo\":[\"garlic hake\"],\"Alubias con tomate\":[\"beans in tomato sauce\"],\"Lentejas rápidas con verduras\":[\"lentil stew with vegetables\",\"lentejas con verduras\"],\"Judías verdes con patatas\":[\"green beans and potatoes\"],\"Ensalada de maíz y atún\":[\"corn and tuna salad\"],\"Boniato en freidora de aire\":[\"sweet potato fries\"],\"Calabacín crujiente\":[\"breaded zucchini\",\"zucchini fries\"],\"Yogur con fruta y avena\":[\"yogurt with fruit and oats\"],\"Pizza rápida de pan\":[\"bread pizza\",\"pizza toast\"],\"Lomo de cerdo encebollado\":[\"pork loin with onions\"],\"Ternera con pimientos\":[\"beef with peppers\"],\"Dorada al horno\":[\"baked sea bream\",\"roasted sea bream\",\"dorada al horno\"],\"Pavo a la plancha con calabacín\":[\"turkey with zucchini\"],\"Merluza con patatas\":[\"hake with potatoes\"],\"Ensalada de remolacha\":[\"beetroot salad\"],\"Crema de apio\":[\"celery soup\"],\"Repollo salteado\":[\"sauteed cabbage\",\"fried cabbage\"],\"Acelgas rehogadas\":[\"sauteed chard\"],\"Espárragos a la plancha\":[\"grilled asparagus\"],\"Alcachofas al ajillo\":[\"garlic artichokes\"],\"Tostadas de sardinas\":[\"sardines on toast\"],\"Tostas de anchoas\":[\"anchovy toast\"],\"Ensalada de mejillones\":[\"mussel salad\"],\"Ensalada de garbanzos y aceitunas\":[\"chickpea and olive salad\"],\"Arroz con tofu\":[\"tofu rice\"],\"Ensalada de rúcula y parmesano\":[\"arugula parmesan salad\"],\"Tostadas de ricotta\":[\"ricotta toast\"],\"Fideos de arroz con verduras\":[\"rice noodles with vegetables\"],\"Ensalada de rábanos\":[\"radish salad\"],\"Sepia con guisantes\":[\"cuttlefish with peas\",\"seppie con piselli\"],\"Pasta con berenjena\":[\"pasta with eggplant\",\"pasta alla norma\"],\"Tortilla de patatas y chorizo\":[\"potato and chorizo omelette\"],\"Arroz con maíz\":[\"rice with corn\"],\"Pollo con mostaza\":[\"mustard chicken\"],\"Ensalada de tomate pera y cebolleta\":[\"tomato and spring onion salad\"],\"Ensalada de tomate y queso manchego\":[\"tomato and manchego salad\"],\"Ensalada de canónigos y granada\":[\"lamb's lettuce and pomegranate salad\"],\"Ensalada de escarola y mandarina\":[\"endive and mandarin salad\"],\"Endivias con queso azul\":[\"endive with blue cheese\"],\"Ensalada de palmitos y pepinillos\":[\"hearts of palm salad with pickles\"],\"Ensalada de espárragos blancos y cangrejo\":[\"white asparagus and crab salad\"],\"Pechuga de pollo al jengibre\":[\"ginger chicken breast\"],\"Muslos de pollo al horno\":[\"baked chicken thighs\",\"roasted chicken thighs\"],\"Solomillo de cerdo con mostaza\":[\"pork tenderloin with mustard\"],\"Lomo de cerdo con cebolla morada\":[\"pork loin with red onion\"],\"Costillas de cerdo al horno con miel\":[\"honey glazed pork ribs\"],\"Revuelto de morcilla y cebolla\":[\"scrambled eggs with blood sausage\"],\"Pasta con panceta y huevo\":[\"spaghetti carbonara\"],\"Sándwich de pavo y queso crema\":[\"turkey cream cheese sandwich\"],\"Pez espada a la plancha\":[\"grilled swordfish\"],\"Rape en salsa de tomate\":[\"monkfish in tomato sauce\"],\"Boquerones al horno\":[\"baked anchovies\"],\"Jurel al horno con hinojo\":[\"horse mackerel with fennel\"],\"Sepia al ajillo\":[\"garlic cuttlefish\"],\"Berberechos al vapor\":[\"steamed cockles\"],\"Bacalao desalado con alcaparras\":[\"cod with capers and tomatoes\"],\"Col lombarda salteada con manzana\":[\"red cabbage with apples\"],\"Crema de nabos y patatas\":[\"turnip and potato soup\"],\"Coles de Bruselas con almendras\":[\"brussels sprouts with almonds\"],\"Batata asada\":[\"roasted sweet potato\",\"baked sweet potato\"],\"Revuelto de ajetes\":[\"revuelto de ajos tiernos\"],\"Espárragos blancos cocidos\":[\"cooked white asparagus\",\"white asparagus with butter\"],\"Yogur con arándanos y frambuesas\":[\"yogurt with blueberries and raspberries\"],\"Macedonia de ciruelas y nectarina\":[\"plum nectarine fruit salad\"],\"Batido de papaya y kéfir\":[\"papaya kefir smoothie\"],\"Potaje de garbanzos secos y espinacas\":[\"potaje de garbanzos y espinacas\"],\"Lentejas secas con verduras\":[\"lentejas con verduras\",\"lentil soup with vegetables\"],\"Potaje de alubias secas\":[\"potaje de alubias\",\"white bean stew\"],\"Arroz integral con verduras\":[\"brown rice with vegetables\"],\"Macarrones con tomate y queso\":[\"macaroni with tomato and cheese\"],\"Sopa de fideos con pollo\":[\"chicken noodle soup\"],\"Polenta cremosa con parmesano\":[\"parmesan polenta\"],\"Tortitas de harina de garbanzo\":[\"chickpea flour pancakes\",\"socca\"],\"Ensalada de rúcula y queso de cabra\":[\"arugula goat cheese salad\"],\"Tostadas de requesón y miel\":[\"ricotta honey toast\"],\"Pollo con leche de coco\":[\"coconut milk chicken\"],\"Espaguetis con salsa de tomate concentrado\":[\"spaghetti with tomato sauce\"],\"Yogur con cacao y plátano\":[\"banana cocoa yogurt\"],\"Conejo encebollado\":[\"rabbit with onions\",\"coniglio alle cipolle\"],\"Conejo al romero\":[\"rabbit with rosemary\",\"coniglio al rosmarino\"],\"Arroz con conejo\":[\"arroz con conejo\",\"rice with rabbit\",\"paella de conejo\"],\"Conejo al horno con patatas\":[\"roast rabbit with potatoes\",\"coniglio al forno con patate\"],\"Sardinas al horno\":[\"baked sardines\",\"sardines au four\"],\"Pollo a la plancha al limón\":[\"grilled lemon chicken\"],\"Salmón al horno con patatas y cebolla\":[\"baked salmon with potatoes and onions\"],\"Salmón con pimientos encebollados\":[\"salmon with peppers and onions\"],\"Salmón con patatas y pimientos asados\":[\"salmon with potatoes and peppers\"],\"Salmón a la plancha con patatas cocidas\":[\"grilled salmon with potatoes\"],\"Merluza al horno con patatas y cebolla\":[\"baked hake with potatoes and onions\"],\"Merluza con pimientos encebollados\":[\"hake with peppers and onions\"],\"Merluza con patatas y pimientos asados\":[\"hake with potatoes and peppers\"],\"Merluza a la plancha con patatas cocidas\":[\"grilled hake with potatoes\"],\"Bacalao al horno con patatas y cebolla\":[\"baked cod with potatoes and onions\"],\"Bacalao con pimientos encebollados\":[\"cod with peppers and onions\"],\"Bacalao con patatas y pimientos asados\":[\"cod with potatoes and peppers\"],\"Bacalao a la plancha con patatas cocidas\":[\"grilled cod with potatoes\"],\"Dorada al horno con patatas y cebolla\":[\"baked sea bream with potatoes and onions\"],\"Dorada con pimientos encebollados\":[\"sea bream with peppers and onions\"],\"Dorada con patatas y pimientos asados\":[\"sea bream with potatoes and peppers\"],\"Dorada a la plancha con patatas cocidas\":[\"grilled sea bream with potatoes\"],\"Lubina al horno con patatas y cebolla\":[\"baked sea bass with potatoes and onions\"],\"Lubina con pimientos encebollados\":[\"sea bass with peppers and onions\"],\"Lubina con patatas y pimientos asados\":[\"sea bass with potatoes and peppers\"],\"Lubina a la plancha con patatas cocidas\":[\"grilled sea bass with potatoes\"],\"Atún fresco al horno con patatas y cebolla\":[\"baked tuna with potatoes and onions\"],\"Atún fresco con pimientos encebollados\":[\"tuna with peppers and onions\"],\"Atún fresco con patatas y pimientos asados\":[\"tuna with potatoes and peppers\"],\"Atún fresco a la plancha con patatas cocidas\":[\"grilled tuna with potatoes\"],\"Caballa al horno con patatas y cebolla\":[\"baked mackerel with potatoes and onions\"],\"Caballa con pimientos encebollados\":[\"mackerel with peppers and onions\"],\"Caballa con patatas y pimientos asados\":[\"mackerel with potatoes and peppers\"],\"Caballa a la plancha con patatas cocidas\":[\"grilled mackerel with potatoes\"],\"Pollo con patatas y pimientos\":[\"chicken with potatoes and peppers\"],\"Pollo con calabacín y zanahoria\":[\"chicken with zucchini and carrots\"],\"Pavo con patatas y pimientos\":[\"turkey with potatoes and peppers\"],\"Pavo con calabacín y zanahoria\":[\"turkey with zucchini and carrots\"],\"Cerdo con patatas y pimientos\":[\"pork with potatoes and peppers\"],\"Cerdo con calabacín y zanahoria\":[\"pork with zucchini and carrots\"],\"Ternera con patatas y pimientos\":[\"beef with potatoes and peppers\"],\"Ternera con calabacín y zanahoria\":[\"beef with zucchini and carrots\"]}")
+          for name,terms in extra2.items(): aliases[name]=list(dict.fromkeys(aliases.get(name,[])+terms))
+          
+          import hashlib
+          TARGET=300
+          variants_path=folder/"variants.json"
+          variants=json.loads(variants_path.read_text()) if variants_path.exists() else {}
+          all_records=[r for r in catalog.values()]+[r for rs in variants.values() for r in rs]
+          used_titles={r["title"].casefold() for r in all_records}
+          used_hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.glob("*.webp")}
+          count=len(list(folder.glob("*.webp")))
+          print("INITIAL_FILES",count,"RECIPES",len(names),flush=True)
+          stop_words=set("a al con de del el la las los y en e with and of the in on".split())
+          def matches(title,term):
+              title=norm(title.removeprefix("File:"))
+              key=norm(term)
+              if " "+key+" " in " "+title+" ": return True
+              tw=set(title.split())
+              kw=set(key.split())-stop_words
+              return len(kw)>=2 and kw.issubset(tw)
+          def candidates(name):
               terms=list(dict.fromkeys([name]+aliases.get(name,[])))
+              found={}
               for term in terms:
                   try:
-                      response=request("https://commons.wikimedia.org/w/api.php",{"action":"query","generator":"search","gsrsearch":'intitle:"'+term+'" filetype:bitmap',"gsrnamespace":6,"gsrlimit":8,"prop":"imageinfo","iiprop":"url|extmetadata|size|mime","iiurlwidth":640,"format":"json"}).json()
+                      response=request("https://commons.wikimedia.org/w/api.php",{"action":"query","generator":"search","gsrsearch":'intitle:"'+term+'" filetype:bitmap',"gsrnamespace":6,"gsrlimit":35,"prop":"imageinfo","iiprop":"url|extmetadata|size|mime","iiurlwidth":640,"format":"json"}).json()
                       pages=sorted(response.get("query",{}).get("pages",{}).values(),key=lambda x:x.get("index",999))
                       for page in pages:
                           title=page["title"]
-                          normalized=norm(title.removeprefix("File:"))
-                          if not any(" "+norm(t)+" " in " "+normalized+" " for t in terms): continue
-                          if re.search(r"\b(raw|uncooked|crudo|cruda|ingredient|ingredients|ingredientes|preparation|preparacion|logo|diagram|recipe book|packaging)\b",normalized): continue
+                          if not any(matches(title,t) for t in terms): continue
+                          if re.search(r"\b(raw|uncooked|crudo|cruda|ingredient|ingredients|ingredientes|preparation|preparacion|logo|diagram|recipe book|packaging|recipe card|uncooked|drawing|illustration|painting)\b",norm(title)): continue
                           info=page.get("imageinfo",[{}])[0]
                           meta=info.get("extmetadata",{})
                           license=plain(meta.get("LicenseShortName",{}).get("value",""))
                           author=plain(meta.get("Artist",{}).get("value",""))
-                          if not re.match(r"^(CC BY(?:-SA)? [1-4]\.[0-9]|CC0|Public domain)$",license,re.I) or not author: continue
+                          if not re.match(r"^(CC BY(?:-SA)? [1-4]\.[0-9]|CC0(?: 1\.0)?|Public domain)$",license,re.I) or not author: continue
                           if info.get("width",0)<400 or info.get("height",0)<280: continue
                           if info.get("mime") not in ("image/jpeg","image/png","image/webp"): continue
                           url=info.get("thumburl") or info.get("url")
                           if not url: continue
-                          data=request(url).content
-                          if len(data)>12_000_000: continue
-                          with Image.open(io.BytesIO(data)) as original:
-                              im=ImageOps.exif_transpose(original).convert("RGB")
-                              im.thumbnail((720,720))
-                              if im.width<300 or im.height<200: continue
-                              filename=norm(name).replace(" ","-")+".webp"
-                              im.save(folder/filename,"WEBP",quality=82,method=4)
-                          return name,{"path":"photos/"+filename,"title":title,"author":author,"license":license,"licenseUrl":meta.get("LicenseUrl",{}).get("value",""),"source":info.get("descriptionurl",""),"changes":"Redimensionada y convertida a WebP"}
+                          found[title]=(url,{"title":title,"author":author,"license":license,"licenseUrl":meta.get("LicenseUrl",{}).get("value",""),"source":info.get("descriptionurl",""),"changes":"Redimensionada y convertida a WebP"})
                   except Exception as e:
-                      print(name,term,str(e)[:150],flush=True)
-              return None
-          
-          priority=sorted(names,key=lambda n:(n not in aliases,n not in extra))
-          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-              for result in pool.map(collect,priority):
-                  if result:
-                      name,record=result
-                      catalog[name]=record
-                      print("DOWNLOADED",name,record["title"],flush=True)
-          if not catalog:
-              raise SystemExit("No usable photographs were downloaded; application unchanged")
-          manifest.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          (folder/"catalog.js").write_text("window.LOCAL_DISH_PHOTOS="+json.dumps(catalog,ensure_ascii=False).replace("</","<\\/")+";\n",encoding="utf-8")
-          # Local files are preferred; preserve existing online fallback for dishes not yet covered.
-          if 'src="photos/catalog.js"' not in source:
-              source=source.replace("<script>",'<script src="photos/catalog.js"></script><script>',1)
-              needle="async function dishPhoto(card,name){"
-              assert needle in source
-              inject="""const local=window.LOCAL_DISH_PHOTOS?.[name];if(local){const figure=document.createElement('figure');figure.style.margin='0 0 14px';const image=document.createElement('img');image.src=local.path;image.alt=name+' (imagen orientativa)';image.loading='lazy';image.decoding='async';image.style.cssText='width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block';const caption=document.createElement('figcaption');caption.style.cssText='font-size:11px;color:#59645e;margin-top:4px';caption.textContent=local.author+' · '+local.license+' · Wikimedia Commons · '+local.changes;for(const [url,label] of [[local.source,'Origen'],[local.licenseUrl,'Licencia']]){if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent=' '+label;caption.append(link)}}figure.append(image,caption);card.prepend(figure);image.onerror=()=>{figure.remove();dishPhotoRemote(card,name)};return}return dishPhotoRemote(card,name)}async function dishPhotoRemote(card,name){"""
-              source=source.replace(needle,needle+inject,1)
+                      print("SEARCH_ERROR",name,term,str(e)[:150],flush=True)
+              return name,list(found.values())
+          def download(name,candidates):
+              global count
+              for url,record in candidates:
+                  title=record["title"].casefold()
+                  if title in used_titles: continue
+                  try:
+                      data=request(url).content
+                      if len(data)>12_000_000: continue
+                      with Image.open(io.BytesIO(data)) as original:
+                          im=ImageOps.exif_transpose(original).convert("RGB")
+                          im.thumbnail((720,720))
+                          if im.width<300 or im.height<200: continue
+                          buf=io.BytesIO()
+                          im.save(buf,"WEBP",quality=82,method=4)
+                          data=buf.getvalue()
+                      digest=hashlib.sha256(data).hexdigest()
+                      if digest in used_hashes: continue
+                      filename=norm(name).replace(" ","-")+"-"+digest[:12]+".webp"
+                      (folder/filename).write_bytes(data)
+                      record["path"]="photos/"+filename
+                      if name not in catalog: catalog[name]=record
+                      else: variants.setdefault(name,[]).append(record)
+                      used_titles.add(title)
+                      used_hashes.add(digest)
+                      count+=1
+                      print("DOWNLOADED",count,name,record["title"],flush=True)
+                      return True
+                  except Exception as e:
+                      print("DOWNLOAD_ERROR",name,str(e)[:150],flush=True)
+              return False
+          def save_catalog():
+              manifest.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+              variants_path.write_text(json.dumps(variants,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+              (folder/"catalog.js").write_text("window.LOCAL_DISH_PHOTOS="+json.dumps(catalog,ensure_ascii=False).replace("</","<\\/")+";\nwindow.LOCAL_DISH_VARIANTS="+json.dumps(variants,ensure_ascii=False).replace("</","<\\/")+";\n",encoding="utf-8")
+          priority=sorted(names,key=lambda n:(n in catalog,n not in aliases))
+          pool_results={}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              for name,options in pool.map(candidates,priority):
+                  pool_results[name]=options
+                  if count<TARGET and name not in catalog:
+                      download(name,options)
+          # First give every available recipe one image; then add distinct photos in balanced rounds.
+          while count<TARGET:
+              progress=False
+              for name in sorted(names,key=lambda n:len(variants.get(n,[]))):
+                  if count>=TARGET: break
+                  if download(name,pool_results.get(name,[])): progress=True
+              if not progress: break
+          save_catalog()
+          # The primary photo stays in its existing position. Alternative photos are optional.
+          needle="figure.append(image,caption);card.prepend(figure);"
+          gallery="""figure.append(image,caption);const alternatives=window.LOCAL_DISH_VARIANTS?.[name]||[];if(alternatives.length){const nav=document.createElement('div');nav.style.cssText='display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px';const previous=document.createElement('button'),next=document.createElement('button'),counter=document.createElement('small');previous.textContent='Anterior';next.textContent='Siguiente';previous.setAttribute('aria-label','Fotografía anterior');next.setAttribute('aria-label','Fotografía siguiente');const photos=[local,...alternatives];let pos=0;function showPhoto(){const p=photos[pos];image.src=p.path;caption.replaceChildren(document.createTextNode(p.author+' · '+p.license+' · Wikimedia Commons · '+p.changes));for(const [url,label] of [[p.source,'Origen'],[p.licenseUrl,'Licencia']]){if(url){const a=document.createElement('a');a.href=url;a.textContent=' '+label;a.target='_blank';a.rel='noopener';caption.append(a)}}counter.textContent=(pos+1)+' de '+photos.length}previous.onclick=()=>{pos=(pos+photos.length-1)%photos.length;showPhoto()};next.onclick=()=>{pos=(pos+1)%photos.length;showPhoto()};counter.textContent='1 de '+photos.length;nav.append(previous,counter,next);figure.append(nav)}card.prepend(figure);"""
+          if needle in source:
+              source=source.replace(needle,gallery,1)
               index.write_text(source,encoding="utf-8")
           sw=root/"sw.js"
           s=sw.read_text()
           s=re.sub(r"const CACHE='cocino-v(\d+)'",lambda m:"const CACHE='cocino-v"+str(int(m.group(1))+1)+"'",s,count=1)
           sw.write_text(s)
-          print("CATALOG_TOTAL",len(catalog),"of",len(names),flush=True)
+          print("FINAL_FILES",count,"RECIPES_WITH_PHOTOS",len(catalog),"TARGET",TARGET,flush=True)
+          if count<TARGET: print("TARGET_NOT_REACHED: insufficient eligible distinct photographs",flush=True)
           
           PY
       - name: Commit local photos and catalog
@@ -117,5 +165,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add photos index.html sw.js
           git diff --cached --quiet && exit 0
-          git commit -m 'Add locally stored licensed recipe photographs'
+          git commit -m 'Expand local recipe photo collection toward 300 unique photographs'
           git push origin HEAD:main
