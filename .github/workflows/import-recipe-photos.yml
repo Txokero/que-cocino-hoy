@@ -1,0 +1,121 @@
+name: Import licensed recipe photos
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-recipe-photos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests Pillow
+      - name: Download licensed files and build local catalog
+        run: |
+          python - <<'PY'
+          import concurrent.futures, html, io, json, os, re, time, unicodedata
+          from pathlib import Path
+          import requests
+          from PIL import Image, ImageOps
+          
+          root=Path(".")
+          index=root/"index.html"
+          source=index.read_text(encoding="utf-8")
+          names=list(dict.fromkeys(re.findall(r"""\[\s*['"]([^'"\n]+)['"]\s*,\s*\d+\s*,\s*['"](?:Horno|Sartén|Olla|Sin cocción|Freidora de aire|Microondas)['"]""",source)))
+          aliases=json.loads(source.split("const photoAliases=",1)[1].split(";async function dishPhoto",1)[0]) if "const photoAliases=" in source else {}
+          extra={"Conejo al ajillo":["conejo al ajillo"],"Conejo guisado con patatas":["conejo estofado","rabbit stew with potatoes"],"Pasta con ajo":["spaghetti aglio e olio"],"Sopa de ajo":["sopa castellana"],"Arroz con pollo":["arroz con pollo"],"Chorizo con patatas":["patatas a la riojana"],"Manzana asada":["baked apple"],"Revuelto de champiñones":["scrambled eggs with mushrooms"],"Ensalada de garbanzos":["chickpea salad"],"Tortilla francesa con queso":["cheese omelette"],"Bizcocho sencillo":["sponge cake"],"Papas aliñás":["papas aliñás"],"Cordero al horno":["roast lamb"],"Ensalada de naranja y bacalao":["remojón granadino"],"Hamburguesas caseras":["homemade hamburger"],"Chocos a la plancha":["sepia a la plancha"],"Pollo al horno con patatas":["roast chicken with potatoes"],"Ensalada de patatas y atún":["potato and tuna salad"],"Ensalada de aguacate y tomate":["avocado tomato salad"],"Tortilla de puerros":["leek omelette"],"Setas salteadas":["sauteed mushrooms"],"Quesadillas de pollo":["chicken quesadilla"]}
+          for name,terms in extra.items(): aliases[name]=list(dict.fromkeys(aliases.get(name,[])+terms))
+          folder=root/"photos"
+          folder.mkdir(exist_ok=True)
+          manifest=folder/"catalog.json"
+          catalog=json.loads(manifest.read_text()) if manifest.exists() else {}
+          def norm(s):
+              return re.sub(r"[^a-z0-9]+"," ",unicodedata.normalize("NFKD",s).encode("ascii","ignore").decode().lower()).strip()
+          def plain(s):
+              return html.unescape(re.sub(r"<[^>]*>","",s or "")).strip()
+          def request(url,params=None):
+              for attempt in range(3):
+                  try:
+                      r=requests.get(url,params=params,headers={"User-Agent":"QueCocinoHoyPhotoCatalog/1.0 (https://github.com/Txokero/que-cocino-hoy)"},timeout=25)
+                      if r.status_code==429:
+                          time.sleep(min(20,int(r.headers.get("Retry-After","5"))));continue
+                      r.raise_for_status()
+                      return r
+                  except requests.RequestException:
+                      if attempt==2: raise
+                      time.sleep(2**attempt)
+              raise RuntimeError("Request unavailable")
+          def collect(name):
+              if name in catalog and (root/catalog[name]["path"]).exists(): return None
+              terms=list(dict.fromkeys([name]+aliases.get(name,[])))
+              for term in terms:
+                  try:
+                      response=request("https://commons.wikimedia.org/w/api.php",{"action":"query","generator":"search","gsrsearch":'intitle:"'+term+'" filetype:bitmap',"gsrnamespace":6,"gsrlimit":8,"prop":"imageinfo","iiprop":"url|extmetadata|size|mime","iiurlwidth":640,"format":"json"}).json()
+                      pages=sorted(response.get("query",{}).get("pages",{}).values(),key=lambda x:x.get("index",999))
+                      for page in pages:
+                          title=page["title"]
+                          normalized=norm(title.removeprefix("File:"))
+                          if not any(" "+norm(t)+" " in " "+normalized+" " for t in terms): continue
+                          if re.search(r"\b(raw|uncooked|crudo|cruda|ingredient|ingredients|ingredientes|preparation|preparacion|logo|diagram|recipe book|packaging)\b",normalized): continue
+                          info=page.get("imageinfo",[{}])[0]
+                          meta=info.get("extmetadata",{})
+                          license=plain(meta.get("LicenseShortName",{}).get("value",""))
+                          author=plain(meta.get("Artist",{}).get("value",""))
+                          if not re.match(r"^(CC BY(?:-SA)? [1-4]\.[0-9]|CC0|Public domain)$",license,re.I) or not author: continue
+                          if info.get("width",0)<400 or info.get("height",0)<280: continue
+                          if info.get("mime") not in ("image/jpeg","image/png","image/webp"): continue
+                          url=info.get("thumburl") or info.get("url")
+                          if not url: continue
+                          data=request(url).content
+                          if len(data)>12_000_000: continue
+                          with Image.open(io.BytesIO(data)) as original:
+                              im=ImageOps.exif_transpose(original).convert("RGB")
+                              im.thumbnail((720,720))
+                              if im.width<300 or im.height<200: continue
+                              filename=norm(name).replace(" ","-")+".webp"
+                              im.save(folder/filename,"WEBP",quality=82,method=4)
+                          return name,{"path":"photos/"+filename,"title":title,"author":author,"license":license,"licenseUrl":meta.get("LicenseUrl",{}).get("value",""),"source":info.get("descriptionurl",""),"changes":"Redimensionada y convertida a WebP"}
+                  except Exception as e:
+                      print(name,term,str(e)[:150],flush=True)
+              return None
+          
+          priority=sorted(names,key=lambda n:(n not in aliases,n not in extra))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              for result in pool.map(collect,priority):
+                  if result:
+                      name,record=result
+                      catalog[name]=record
+                      print("DOWNLOADED",name,record["title"],flush=True)
+          if not catalog:
+              raise SystemExit("No usable photographs were downloaded; application unchanged")
+          manifest.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          (folder/"catalog.js").write_text("window.LOCAL_DISH_PHOTOS="+json.dumps(catalog,ensure_ascii=False).replace("</","<\\/")+";\n",encoding="utf-8")
+          # Local files are preferred; preserve existing online fallback for dishes not yet covered.
+          if 'src="photos/catalog.js"' not in source:
+              source=source.replace("<script>",'<script src="photos/catalog.js"></script><script>',1)
+              needle="async function dishPhoto(card,name){"
+              assert needle in source
+              inject="""const local=window.LOCAL_DISH_PHOTOS?.[name];if(local){const figure=document.createElement('figure');figure.style.margin='0 0 14px';const image=document.createElement('img');image.src=local.path;image.alt=name+' (imagen orientativa)';image.loading='lazy';image.decoding='async';image.style.cssText='width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block';const caption=document.createElement('figcaption');caption.style.cssText='font-size:11px;color:#59645e;margin-top:4px';caption.textContent=local.author+' · '+local.license+' · Wikimedia Commons · '+local.changes;for(const [url,label] of [[local.source,'Origen'],[local.licenseUrl,'Licencia']]){if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent=' '+label;caption.append(link)}}figure.append(image,caption);card.prepend(figure);image.onerror=()=>{figure.remove();dishPhotoRemote(card,name)};return}return dishPhotoRemote(card,name)}async function dishPhotoRemote(card,name){"""
+              source=source.replace(needle,needle+inject,1)
+              index.write_text(source,encoding="utf-8")
+          sw=root/"sw.js"
+          s=sw.read_text()
+          s=re.sub(r"const CACHE='cocino-v(\d+)'",lambda m:"const CACHE='cocino-v"+str(int(m.group(1))+1)+"'",s,count=1)
+          sw.write_text(s)
+          print("CATALOG_TOTAL",len(catalog),"of",len(names),flush=True)
+          
+          PY
+      - name: Commit local photos and catalog
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add photos index.html sw.js
+          git diff --cached --quiet && exit 0
+          git commit -m 'Add locally stored licensed recipe photographs'
+          git push origin HEAD:main
