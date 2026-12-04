@@ -81,22 +81,22 @@
     "changes": "Redimensionada y convertida a WebP"
   },
   "Tortilla francesa con queso": {
-    "path": "photos/tortilla-francesa-con-queso.webp",
-    "title": "File:2750Onion Cheese Omelette Sliced cheese 07.jpg",
-    "author": "Judgefloro",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:2750Onion_Cheese_Omelette_Sliced_cheese_07.jpg",
-    "changes": "Redimensionada y convertida a WebP"
-  },
-  "Quesadillas de pollo": {
-    "path": "photos/quesadillas-de-pollo.webp",
-    "title": "File:2021-01-07 19 57 30 Classic appetizer combo (Chips with spinach-artichoke dip, mozzarella sticks, honey-bbq buffalo wings and chicken quesadilla) at the Applebee's in Fair Lakes, Fairfax County, Virginia.jpg",
-    "author": "Famartin",
+    "title": "File:Cheese Omelette.jpg",
+    "author": "1Bongfoodie",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:2021-01-07_19_57_30_Classic_appetizer_combo_(Chips_with_spinach-artichoke_dip,_mozzarella_sticks,_honey-bbq_buffalo_wings_and_chicken_quesadilla)_at_the_Applebee%27s_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg",
-    "changes": "Redimensionada y convertida a WebP"
+    "source": "https://commons.wikimedia.org/wiki/File:Cheese_Omelette.jpg",
+    "changes": "Redimensionada y convertida a WebP",
+    "path": "photos/tortilla-francesa-con-queso-f5696a13ffb3.webp"
+  },
+  "Quesadillas de pollo": {
+    "title": "File:Chicken quesadilla from Baja Fresh, with guacamole, sour cream, and pico de gallo.jpg",
+    "author": "Ser Amantio di Nicolao",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_quesadilla_from_Baja_Fresh,_with_guacamole,_sour_cream,_and_pico_de_gallo.jpg",
+    "changes": "Redimensionada y convertida a WebP",
+    "path": "photos/quesadillas-de-pollo-0ab048230f39.webp"
   },
   "Conejo al ajillo": {
     "path": "photos/conejo-al-ajillo.webp",
@@ -134,32 +134,23 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cazo_de_patatas_a_la_riojana_2.jpg",
     "changes": "Redimensionada y convertida a WebP"
   },
-  "Setas salteadas": {
-    "path": "photos/setas-salteadas.webp",
-    "title": "File:Hamburg and sauteed mushrooms on crozets au sarrasin and other little pastas, with olive oil - Massachusetts.jpg",
-    "author": "Daderot",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Hamburg_and_sauteed_mushrooms_on_crozets_au_sarrasin_and_other_little_pastas,_with_olive_oil_-_Massachusetts.jpg",
-    "changes": "Redimensionada y convertida a WebP"
-  },
   "Bizcocho sencillo": {
-    "path": "photos/bizcocho-sencillo.webp",
-    "title": "File:千層馬拉糕 (Cantonese sponge cake).jpg",
-    "author": "Dennis Wong from Hong Kong, Hong Kong",
+    "title": "File:Sponge cake - brighton.jpg",
+    "author": "Jeremy Keith",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:%E5%8D%83%E5%B1%A4%E9%A6%AC%E6%8B%89%E7%B3%95_(Cantonese_sponge_cake).jpg",
-    "changes": "Redimensionada y convertida a WebP"
+    "source": "https://commons.wikimedia.org/wiki/File:Sponge_cake_-_brighton.jpg",
+    "changes": "Redimensionada y convertida a WebP",
+    "path": "photos/bizcocho-sencillo-ba474a2b897e.webp"
   },
   "Tortilla de patatas": {
-    "path": "photos/tortilla-de-patatas.webp",
-    "title": "File:Villanueva de la Serena - Monumento a la Tortilla de Patatas 1.jpg",
-    "author": "Zarateman",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Villanueva_de_la_Serena_-_Monumento_a_la_Tortilla_de_Patatas_1.jpg",
-    "changes": "Redimensionada y convertida a WebP"
+    "title": "File:Tortilla de patatas, Poznan.JPG",
+    "author": "MOs810",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patatas,_Poznan.JPG",
+    "changes": "Redimensionada y convertida a WebP",
+    "path": "photos/tortilla-de-patatas-2fdf6076ee55.webp"
   },
   "Pisto manchego": {
     "path": "photos/pisto-manchego.webp",
@@ -225,13 +216,13 @@
     "changes": "Redimensionada y convertida a WebP"
   },
   "Crema de zanahoria": {
-    "path": "photos/crema-de-zanahoria.webp",
-    "title": "File:Crema de zanahoria, patata y calabacín - Carrot, potato and zucchini soup (5137418042).jpg",
-    "author": "Lablascovegmenu from London",
+    "title": "File:Curried Carrot Soup.jpg",
+    "author": "Joy",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Crema_de_zanahoria,_patata_y_calabac%C3%ADn_-_Carrot,_potato_and_zucchini_soup_(5137418042).jpg",
-    "changes": "Redimensionada y convertida a WebP"
+    "source": "https://commons.wikimedia.org/wiki/File:Curried_Carrot_Soup.jpg",
+    "changes": "Redimensionada y convertida a WebP",
+    "path": "photos/crema-de-zanahoria-ed708f031ee9.webp"
   },
   "Coliflor gratinada": {
     "path": "photos/coliflor-gratinada.webp",
@@ -243,13 +234,13 @@
     "changes": "Redimensionada y convertida a WebP"
   },
   "Berenjenas asadas": {
-    "path": "photos/berenjenas-asadas.webp",
-    "title": "File:Roasted Eggplant Dip 11.jpg",
-    "author": "U.S. Department of Agriculture",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Roasted_Eggplant_Dip_11.jpg",
-    "changes": "Redimensionada y convertida a WebP"
+    "title": "File:Roasted eggplant.jpg",
+    "author": "gran",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Roasted_eggplant.jpg",
+    "changes": "Redimensionada y convertida a WebP",
+    "path": "photos/berenjenas-asadas-f52a14040d02.webp"
   },
   "Champiñones al ajillo": {
     "path": "photos/champinones-al-ajillo.webp",
@@ -306,13 +297,13 @@
     "changes": "Redimensionada y convertida a WebP"
   },
   "Pasta con atún": {
-    "path": "photos/pasta-con-atun.webp",
-    "title": "File:Tuna pasta salad.jpg",
-    "author": "FotoosVanRobin from Netherlands",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tuna_pasta_salad.jpg",
-    "changes": "Redimensionada y convertida a WebP"
+    "title": "File:Cheese sauce with tuna pasta for lunch.jpg",
+    "author": "Apeach316",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheese_sauce_with_tuna_pasta_for_lunch.jpg",
+    "changes": "Redimensionada y convertida a WebP",
+    "path": "photos/pasta-con-atun-88fb03a91df4.webp"
   },
   "Pasta con champiñones": {
     "path": "photos/pasta-con-champinones.webp",
@@ -333,13 +324,13 @@
     "changes": "Redimensionada y convertida a WebP"
   },
   "Pollo al limón": {
-    "path": "photos/pollo-al-limon.webp",
-    "title": "File:Lemon chicken orzo soup.jpg",
-    "author": "Karen and Brad Emerson",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lemon_chicken_orzo_soup.jpg",
-    "changes": "Redimensionada y convertida a WebP"
+    "title": "File:Chinese Lemon Chicken.jpg",
+    "author": "Ginny",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_Lemon_Chicken.jpg",
+    "changes": "Redimensionada y convertida a WebP",
+    "path": "photos/pollo-al-limon-741124592d31.webp"
   },
   "Pollo con champiñones": {
     "path": "photos/pollo-con-champinones.webp",
@@ -348,15 +339,6 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Pollo_con_champi%C3%B1ones_y_choclo_dulce.jpg",
-    "changes": "Redimensionada y convertida a WebP"
-  },
-  "Pollo con pimientos": {
-    "path": "photos/pollo-con-pimientos.webp",
-    "title": "File:Chicken with peppers and onions over noodles (7679541822).jpg",
-    "author": "jeffreyw",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Chicken_with_peppers_and_onions_over_noodles_(7679541822).jpg",
     "changes": "Redimensionada y convertida a WebP"
   },
   "Albóndigas en tomate": {
@@ -458,15 +440,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Patatas_a_lo_pobre_(Avila).JPG",
     "changes": "Redimensionada y convertida a WebP"
   },
-  "Patatas encebolladas": {
-    "path": "photos/patatas-encebolladas.webp",
-    "title": "File:Fried potatoes and onions, corn, and chicken breast - Massachusetts.jpg",
-    "author": "Daderot",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Fried_potatoes_and_onions,_corn,_and_chicken_breast_-_Massachusetts.jpg",
-    "changes": "Redimensionada y convertida a WebP"
-  },
   "Arroz con conejo": {
     "path": "photos/arroz-con-conejo.webp",
     "title": "File:Arroz-con-conejo-y-caracoles.jpg",
@@ -495,13 +468,13 @@
     "changes": "Redimensionada y convertida a WebP"
   },
   "Langostinos al ajillo": {
-    "path": "photos/langostinos-al-ajillo.webp",
-    "title": "File:Garlic prawns and French fries with pepper - Auckland, New Zealand.jpg",
-    "author": "Daderot",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Garlic_prawns_and_French_fries_with_pepper_-_Auckland,_New_Zealand.jpg",
-    "changes": "Redimensionada y convertida a WebP"
+    "title": "File:Steamed garlic prawns, ,Kolkata - West Bengal - DSC 0052.jpg",
+    "author": "TAPAS KUMAR HALDER",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Steamed_garlic_prawns,_,Kolkata_-_West_Bengal_-_DSC_0052.jpg",
+    "changes": "Redimensionada y convertida a WebP",
+    "path": "photos/langostinos-al-ajillo-c6539f987f27.webp"
   },
   "Calamares encebollados": {
     "path": "photos/calamares-encebollados.webp",
@@ -546,24 +519,6 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Batido_de_mango.jpg",
-    "changes": "Redimensionada y convertida a WebP"
-  },
-  "Piña a la plancha": {
-    "path": "photos/pina-a-la-plancha.webp",
-    "title": "File:Ancho Lentil Soup With Grilled Pineapple (140491741).jpeg",
-    "author": "J Doll",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ancho_Lentil_Soup_With_Grilled_Pineapple_(140491741).jpeg",
-    "changes": "Redimensionada y convertida a WebP"
-  },
-  "Peras al horno": {
-    "path": "photos/peras-al-horno.webp",
-    "title": "File:Baked Pears in Duane Park MET DP-1427-012.jpg",
-    "author": "William P. Chappel",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Baked_Pears_in_Duane_Park_MET_DP-1427-012.jpg",
     "changes": "Redimensionada y convertida a WebP"
   },
   "Pasta al pesto": {
@@ -611,15 +566,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Potato_dishes_of_Spain_-_Patatas_al_ajillo.JPG",
     "changes": "Redimensionada y convertida a WebP"
   },
-  "Dorada al horno": {
-    "path": "photos/dorada-al-horno.webp",
-    "title": "File:Porciones de tarta pascualina argentina, rellena de espinaca y huevo, con masa dorada al horno.jpg",
-    "author": "Horacio Cambeiro",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Porciones_de_tarta_pascualina_argentina,_rellena_de_espinaca_y_huevo,_con_masa_dorada_al_horno.jpg",
-    "changes": "Redimensionada y convertida a WebP"
-  },
   "Arroz con tofu": {
     "path": "photos/arroz-con-tofu.webp",
     "title": "File:Arroz con tofu, pasas y ajos tiernos (4449499867).jpg",
@@ -630,31 +576,22 @@
     "changes": "Redimensionada y convertida a WebP"
   },
   "Huevos con tomate": {
-    "title": "File:Type 1 \"Scrambled Eggs with Tomatoes\" Train of Line 5 leaving Chunshen Road Station, Aug 11 2023.jpg",
-    "author": "A Chinese ID",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Type_1_%22Scrambled_Eggs_with_Tomatoes%22_Train_of_Line_5_leaving_Chunshen_Road_Station,_Aug_11_2023.jpg",
+    "title": "File:Dr. Shakshuka (12149561884).jpg",
+    "author": "Jeremy Keith from Brighton & Hove, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dr._Shakshuka_(12149561884).jpg",
     "changes": "Redimensionada y convertida a WebP",
-    "path": "photos/huevos-con-tomate-f028151a39e0.webp"
-  },
-  "Lentejas rápidas con verduras": {
-    "title": "File:Porción de guiso criollo de lentejas con verduras y carne vacuna, fotografiado en una mesa familiar argentina con acompañamiento de pan casero y crackers.jpg",
-    "author": "Horacio Cambeiro",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Porci%C3%B3n_de_guiso_criollo_de_lentejas_con_verduras_y_carne_vacuna,_fotografiado_en_una_mesa_familiar_argentina_con_acompa%C3%B1amiento_de_pan_casero_y_crackers.jpg",
-    "changes": "Redimensionada y convertida a WebP",
-    "path": "photos/lentejas-rapidas-con-verduras-7f4fd4ed5df7.webp"
+    "path": "photos/huevos-con-tomate-ec9d2c467174.webp"
   },
   "Alubias con tomate": {
-    "title": "File:Vegetarian Dish - Long Beans and Borlotti Beans in Tomato Sauce, Tabbouli, Potato Salad - Pinarbasi (2914368696).jpg",
-    "author": "Alpha from Melbourne, Australia",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_Dish_-_Long_Beans_and_Borlotti_Beans_in_Tomato_Sauce,_Tabbouli,_Potato_Salad_-_Pinarbasi_(2914368696).jpg",
+    "title": "File:Baked beans in tomato sauce.jpg",
+    "author": "Mk2010",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baked_beans_in_tomato_sauce.jpg",
     "changes": "Redimensionada y convertida a WebP",
-    "path": "photos/alubias-con-tomate-2b5b12dfc28b.webp"
+    "path": "photos/alubias-con-tomate-22d2a551e0d7.webp"
   },
   "Ternera con pimientos": {
     "title": "File:Sesame beef with peppers and asparagus (4980024479).jpg",
@@ -711,13 +648,13 @@
     "path": "photos/conejo-al-horno-con-patatas-77d3de6a26d1.webp"
   },
   "Espárragos a la plancha": {
-    "title": "File:Grilled asparagus, prosciutto, 63-degree egg and torn croutons.jpg",
-    "author": "Arnold Gatilao from Oakland, CA, USA",
+    "title": "File:Grilled asparagus (6722646999).jpg",
+    "author": "Lablascovegmenu from London",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Grilled_asparagus,_prosciutto,_63-degree_egg_and_torn_croutons.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grilled_asparagus_(6722646999).jpg",
     "changes": "Redimensionada y convertida a WebP",
-    "path": "photos/esparragos-a-la-plancha-c4313ef6cc03.webp"
+    "path": "photos/esparragos-a-la-plancha-15149edca1e8.webp"
   },
   "Repollo salteado": {
     "title": "File:Ginisang Repolyo (Sauteed Cabbage).jpg",
@@ -774,13 +711,13 @@
     "path": "photos/fideos-de-arroz-con-verduras-4e57d4789cb7.webp"
   },
   "Ensalada de rábanos": {
-    "title": "File:Apples, Cabbage and Radish Salad (8493359771).jpg",
-    "author": "Cajsa Lilliehook from Portland",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Apples,_Cabbage_and_Radish_Salad_(8493359771).jpg",
+    "title": "File:Radish salad (8655038021).jpg",
+    "author": "Suzette - www.suzette.nu from Arnhem, Netherlands",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Radish_salad_(8655038021).jpg",
     "changes": "Redimensionada y convertida a WebP",
-    "path": "photos/ensalada-de-rabanos-fb7cfcf5acb7.webp"
+    "path": "photos/ensalada-de-rabanos-506e3093a9d6.webp"
   },
   "Pasta con berenjena": {
     "title": "File:Pasta with eggplant and garlic - Tallarines con berenjena (5117454721).jpg",
@@ -791,23 +728,14 @@
     "changes": "Redimensionada y convertida a WebP",
     "path": "photos/pasta-con-berenjena-a1c51a2ddada.webp"
   },
-  "Arroz con maíz": {
-    "title": "File:HK CWB 銅鑼灣 Causeway Bay Great George Street 金百利商場 Island Centre (Island Beverley) 花園餐廳 Sweetheart Garden Restaurant curry beef rice with corn March 2023 Px3 02.jpg",
-    "author": "Choihpmyouk 688",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_Great_George_Street_%E9%87%91%E7%99%BE%E5%88%A9%E5%95%86%E5%A0%B4_Island_Centre_(Island_Beverley)_%E8%8A%B1%E5%9C%92%E9%A4%90%E5%BB%B3_Sweetheart_Garden_Restaurant_curry_beef_rice_with_corn_March_2023_Px3_02.jpg",
-    "changes": "Redimensionada y convertida a WebP",
-    "path": "photos/arroz-con-maiz-91df809aa2c7.webp"
-  },
   "Pollo con mostaza": {
-    "title": "File:Non-veg platter during the First WikiSanjog Conference 2025 - plain rice, dal, rajma, fish with mustard, chicken curry, carrot and cucumber salad, pickle, green chili, papad, and kheer. 01.jpg",
-    "author": "AjayDas",
+    "title": "File:MUSTARD CHICKEN - KOLKATA WEST BENGAL- 1.jpg",
+    "author": "Hrituparna Saha",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Non-veg_platter_during_the_First_WikiSanjog_Conference_2025_-_plain_rice,_dal,_rajma,_fish_with_mustard,_chicken_curry,_carrot_and_cucumber_salad,_pickle,_green_chili,_papad,_and_kheer._01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:MUSTARD_CHICKEN_-_KOLKATA_WEST_BENGAL-_1.jpg",
     "changes": "Redimensionada y convertida a WebP",
-    "path": "photos/pollo-con-mostaza-0981d13f4a51.webp"
+    "path": "photos/pollo-con-mostaza-e85860c8ba74.webp"
   },
   "Pasta con panceta y huevo": {
     "title": "File:2016-12-23 Spaghetti Carbonara.JPG",
@@ -862,15 +790,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Plato_con_esp%C3%A1rragos_blancos_cocidos_(Espa%C3%B1a).jpg",
     "changes": "Redimensionada y convertida a WebP",
     "path": "photos/esparragos-blancos-cocidos-03245cae2324.webp"
-  },
-  "Lentejas secas con verduras": {
-    "title": "File:Liat Portal for Foodie Disorder - Red lentil soup with vegetables and dumpling.jpg",
-    "author": "HaJunkiyada",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Red_lentil_soup_with_vegetables_and_dumpling.jpg",
-    "changes": "Redimensionada y convertida a WebP",
-    "path": "photos/lentejas-secas-con-verduras-4861cacc4fab.webp"
   },
   "Macarrones con tomate y queso": {
     "title": "File:Macarrones con tomate y queso.jpg",
